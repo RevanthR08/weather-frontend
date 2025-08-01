@@ -33,8 +33,8 @@ const ChatBox = () => {
         reply = `Error: ${data.error}`;
       } else {
         reply = `Prediction for ${data.city} on ${data.date} at ${data.time}: ${
-          data.rain_prediction === 1 ? "🌧️ It will rain." : "☀️ No rain expected."
-        }`;
+          data.message}
+        `;
       }
 
       setMessages((prev) => [...prev, { from: "bot", text: reply }]);
