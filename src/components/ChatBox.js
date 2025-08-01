@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 
 const ChatBox = () => {
   const [messages, setMessages] = useState([
-    { from: "bot", text: "Hi! Ask me if it will rain in Tamil Nadu." }
+    { from: "bot", text: "Hi! I am a AI Chatbot Ask me if it will rain in Tamil Nadu." }
   ]);
   const [input, setInput] = useState("");
 
@@ -32,14 +32,18 @@ const ChatBox = () => {
       if (data.error) {
         reply = `Error: ${data.error}`;
       } else {
-        reply = `Prediction for ${data.city} on ${data.date} at ${data.time}: ${
-          data.message}
-        `;
+        reply = `Prediction for ${data.city} on ${data.date} at ${data.time}:\n${data.message}`;
+        if (data.temperature && data.temperature !== "N/A") {
+          reply += `\n🌡️ Estimated Temperature: ${data.temperature}`;
+        }
       }
 
       setMessages((prev) => [...prev, { from: "bot", text: reply }]);
     } catch (error) {
-      setMessages((prev) => [...prev, { from: "bot", text: "Error: Could not reach the server." }]);
+      setMessages((prev) => [
+        ...prev,
+        { from: "bot", text: "Error: Could not reach the server." }
+      ]);
     }
 
     setInput("");
@@ -59,7 +63,9 @@ const ChatBox = () => {
             key={idx}
             className={`message ${msg.from === "user" ? "user-msg" : "bot-msg"}`}
           >
-            {msg.text}
+            {msg.text.split("\n").map((line, i) => (
+              <div key={i}>{line}</div>
+            ))}
           </div>
         ))}
         <div ref={messagesEndRef} />
